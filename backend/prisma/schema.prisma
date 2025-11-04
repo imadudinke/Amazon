@@ -1,0 +1,50 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  asin          String  @id
+  title         String
+  brand         String?
+  rating        Float?
+  image_url     String?
+  recent_sales  String?
+  is_prime      Boolean
+  price         Float?
+
+  @@map("products")
+}
+
+model BestSeller {
+  id            Int      @id @default(autoincrement())
+  asin          String   @unique
+  title         String
+  rating        Float?
+  image_url     String?
+  recent_sales  String?
+  is_prime      Boolean
+  price         Float?
+  date_added    DateTime @default(now())
+
+  @@map("best_sellers")
+}
+
+model FeaturedTrend {
+  id            Int      @id @default(autoincrement())
+  asin          String   @unique
+  title         String
+  brand         String?
+  rating        Float?
+  image_url     String?
+  recent_sales  String?
+  is_prime      Boolean
+  price         Float?
+  date_added    DateTime @default(now())
+
+  @@map("featured_trends")
+}
