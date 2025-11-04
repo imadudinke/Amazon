@@ -9,7 +9,7 @@ import {
 import { descriptionList } from "@/helper/descriptionList";
 import { CheckCircle } from "lucide-react";
 import { renderStars } from "./renderStars";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Separator } from "./ui/separator";

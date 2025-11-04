@@ -1,4 +1,4 @@
-import { Bell, Heart, Search, ShoppingCart, User } from "lucide-react";
+import { Search, ShoppingCart, User } from "lucide-react";
 import { Logo } from "./Logo";
 import { useNavigate } from "react-router-dom";
 
@@ -31,22 +31,6 @@ export const Navbar = () => {
 
         {/* Action buttons */}
         <div className="flex items-center gap-3">
-          {/* Heart and Bell */}
-          {[Heart, Bell].map((Icon, i) => (
-            <button
-              key={i}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white hover:shadow-md transition"
-              aria-label={Icon.name}
-            >
-              <Icon className="h-5 w-5 text-gray-600" />
-              {Icon === Bell && (
-                <span className="absolute -top-1 -right-1 h-4 min-w-4 rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white flex items-center justify-center">
-                  3
-                </span>
-              )}
-            </button>
-          ))}
-
           {/* Cart */}
           <button className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white hover:shadow-md transition">
             <ShoppingCart className="h-5 w-5 text-gray-600" />
@@ -60,9 +44,7 @@ export const Navbar = () => {
             <div className="h-7 w-7 rounded-full bg-gradient-to-br from-gray-200 to-gray-300 grid place-items-center shadow-sm">
               <User className="h-4 w-4 text-gray-600" />
             </div>
-            <span className="text-sm font-medium text-gray-900">
-              Ryman Alex
-            </span>
+            <span className="text-sm font-medium text-gray-900">ImaduKe</span>
           </div>
         </div>
       </div>

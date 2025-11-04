@@ -9,7 +9,6 @@ import {
   Eye,
   SlidersHorizontal,
   Trash2,
-  type LucideIcon,
 } from "lucide-react";
 import {
   DropdownMenu,

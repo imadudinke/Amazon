@@ -1,7 +1,6 @@
 import fetch from "node-fetch";
-
-const RAINFOREST_API_KEY =
-  process.env.RAINFOREST_API_KEY || "D913903C81624D5387395F0EFA57072F";
+import "dotenv/config";
+const RAINFOREST_API_KEY = process.env.RAINFOREST_API_KEY;
 const AMAZON_DOMAIN = "amazon.com";
 
 /**
@@ -10,19 +9,12 @@ const AMAZON_DOMAIN = "amazon.com";
  * @returns {Promise<Array>}
  */
 export const fetchProduct = async (keyword, numResults = 10) => {
-  console.log(
-    `🔍 Starting fetch for keyword: "${keyword}", numResults: ${numResults}`
-  );
-
   try {
     const url = `https://api.rainforestapi.com/request?api_key=${RAINFOREST_API_KEY}&type=search&amazon_domain=${AMAZON_DOMAIN}&search_term=${encodeURIComponent(
       keyword
     )}&num_results=${numResults}`;
 
-    console.log("🌐 Fetch URL:", url);
-
     const res = await fetch(url);
-    console.log(`📡 Response status: ${res.status}`);
 
     if (!res.ok) {
       console.error("❌ Fetch failed!");
@@ -30,7 +22,6 @@ export const fetchProduct = async (keyword, numResults = 10) => {
     }
 
     const data = await res.json();
-    console.log("✅ Fetched JSON data");
 
     if (!data.search_results || !Array.isArray(data.search_results)) {
       console.error("❌ No valid products in response");
@@ -41,7 +32,6 @@ export const fetchProduct = async (keyword, numResults = 10) => {
     const limitedResults = data.search_results.slice(0, numResults);
 
     const products = limitedResults.map((item, index) => {
-      console.log(`➡️ Processing product ${index + 1}: ${item}`);
       return {
         asin: item.asin,
         title: item.title,
@@ -58,7 +48,6 @@ export const fetchProduct = async (keyword, numResults = 10) => {
       };
     });
 
-    console.log(`✅ Processed ${products.length} products`);
     return products;
   } catch (error) {
     console.error("⚠️ Error fetching products:", error.message);

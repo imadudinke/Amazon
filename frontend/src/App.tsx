@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import { useSetLoading } from "./context/LoaderContext";
-import { ShoppingCart } from "lucide-react";
 import { Spinner } from "./components/Spinner";
 
 const Apps = () => {

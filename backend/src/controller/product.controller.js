@@ -6,8 +6,6 @@ const MAX_BEST_SELLER = 5;
 const MAX_RESULT_FOR_SEARCH = 10;
 
 export const getTrendAndBestSellerProduct = async (_req, res) => {
-  console.log("🔹 Start fetching trends and best sellers");
-
   try {
     console.log(
       "📌 Checking database for existing FeaturedTrend and BestSeller entries"
@@ -16,12 +14,8 @@ export const getTrendAndBestSellerProduct = async (_req, res) => {
       prisma.FeaturedTrend.findMany(),
       prisma.BestSeller.findMany(),
     ]);
-    console.log(
-      `✅ Found ${trendsInDB.length} featured trends and ${bestSellersInDB.length} best sellers in DB`
-    );
 
     if (trendsInDB.length > 0 && bestSellersInDB.length > 0) {
-      console.log("📌 Returning data from DB");
       return res.json({ featured: trendsInDB, bestSellers: bestSellersInDB });
     }
 
@@ -30,9 +24,6 @@ export const getTrendAndBestSellerProduct = async (_req, res) => {
       fetchProduct("featured products", MAX_TRENDS),
       fetchProduct("best sellers", MAX_BEST_SELLER),
     ]);
-    console.log(
-      `✅ Fetched ${featuredFetched.length} featured and ${bestFetched.length} best sellers`
-    );
 
     console.log("💾 Updating database with fetched products");
     await prisma.$transaction([
@@ -44,7 +35,6 @@ export const getTrendAndBestSellerProduct = async (_req, res) => {
       prisma.BestSeller.deleteMany({ where: {} }),
       prisma.BestSeller.createMany({ data: bestFetched, skipDuplicates: true }),
     ]);
-    console.log("✅ Database updated successfully");
 
     return res.json({ featured: featuredFetched, bestSellers: bestFetched });
   } catch (error) {
@@ -61,8 +51,6 @@ export const getProductBySearch = async (req, res) => {
       return res.status(400).json({ message: "Search query is required." });
     }
 
-    console.log(`🔍 Searching in DB for products similar to: "${query}"`);
-
     const checkDB = await prisma.product.findMany({
       where: {
         title: {
@@ -74,11 +62,8 @@ export const getProductBySearch = async (req, res) => {
     });
 
     if (checkDB.length > 0) {
-      console.log(`📦 Found ${checkDB.length} products in DB`);
       return res.status(200).json({ source: "database", results: checkDB });
     }
-
-    console.log("🌐 No similar products in DB, fetching from API...");
 
     const fetchedProducts = await fetchProduct(query, MAX_RESULT_FOR_SEARCH);
 
@@ -91,8 +76,6 @@ export const getProductBySearch = async (req, res) => {
       data: fetchedProducts,
       skipDuplicates: true,
     });
-
-    console.log(`✅ Stored ${fetchedProducts.length} new products in DB`);
 
     return res.status(200).json({ source: "api", results: fetchedProducts });
   } catch (error) {

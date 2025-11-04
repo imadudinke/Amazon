@@ -1,8 +1,9 @@
 import { descriptionList } from "@/helper/descriptionList";
-import { ArrowUpRight, CheckCircle, Star } from "lucide-react";
+import { ArrowUpRight, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { renderStars } from "./renderStars";
 import { ModalPopUp } from "./ModalPopUp";
+
 export type Product = {
   id: string;
   title: string;
@@ -12,6 +13,7 @@ export type Product = {
   recent_sales: string;
   rating: number;
 };
+
 type Props = {
   products: Product[];
   eyebrow?: string;
@@ -28,9 +30,9 @@ export const FeaturedShowcase = ({
   const [active, setActive] = useState(0);
   const featured = products[active] ?? products[0];
   const [isOpenModal, setIsOpenModal] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  const handleClick = (product: any) => {
+  const handleClick = (product: Product) => {
     setSelectedProduct(product);
     setIsOpenModal(true);
   };
@@ -85,7 +87,7 @@ export const FeaturedShowcase = ({
                       <div className="flex items-center gap-1 mt-1">
                         {renderStars(p.rating || 0)}
                         <span className="text-xs text-gray-500 ml-1">
-                          ({p.recent_sales || 0} )
+                          ({p.recent_sales || 0})
                         </span>
                       </div>
                     </div>
@@ -125,7 +127,7 @@ export const FeaturedShowcase = ({
                         </span>
                       ) : (
                         <>
-                          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
                           <span className="text-md font-medium">{desc}</span>
                         </>
                       )}
@@ -144,13 +146,12 @@ export const FeaturedShowcase = ({
 
                 {/* Action buttons */}
                 <div className="mt-6 flex items-center gap-4">
-                  <a
-                    href="#"
+                  <button
                     onClick={() => handleClick(featured)}
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-white px-6 py-3 text-sm font-semibold shadow-lg hover:from-blue-500 hover:to-blue-600 transition"
                   >
                     View Product
-                  </a>
+                  </button>
                   <span className="text-3xl font-extrabold text-gray-900">
                     ${featured?.price.toFixed(2)}
                   </span>
@@ -169,6 +170,7 @@ export const FeaturedShowcase = ({
           </article>
         </div>
       </div>
+
       {selectedProduct && (
         <ModalPopUp
           product={selectedProduct}

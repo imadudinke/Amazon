@@ -25,7 +25,7 @@ const Home = () => {
     };
 
     fetchData();
-  }, []);
+  }, [setIsLoading]);
   console.log(trending, bestSeller);
   return (
     <section className="min-h-screen bg-[radial-gradient(1200px_600px_at_50%_-50%,#eef2ff,transparent)]">

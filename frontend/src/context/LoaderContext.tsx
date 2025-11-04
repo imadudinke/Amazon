@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState } from "react";
 
 type LoaderContextType = {
-  isLoading: Boolean;
+  isLoading: boolean;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
